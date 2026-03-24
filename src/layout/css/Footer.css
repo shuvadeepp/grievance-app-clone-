@@ -1,0 +1,15 @@
+.footer-inner {
+  background-color: #071827; /* gray */
+  color: #fff; /* white text */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  font-size: 14px;
+  border-top: 2px solid #5a6268; /* subtle darker border */
+}
+
+.footer-inner .muted {
+  opacity: 0.8;
+  font-style: italic;
+}
