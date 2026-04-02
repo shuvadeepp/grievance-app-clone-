@@ -7,7 +7,7 @@ import DB from "../DB/db.json";
 import { CATEGORY } from "../DB/Categories.js";
 import { SUBCATEGORY } from "../DB/Subcategories.js";
 import { COMPLAINT_TYPE } from "../DB/ComplaintType.js";
-import { Status } from "../DB/Status.js";
+import { Status, STATUS_COLORS } from "../DB/Status.js";
 import { WARDS } from "../DB/Wards.js";
 import { ZONES } from "../DB/Zones.js";
 import { getPendingDays } from "../components/getPendingDays";
@@ -105,6 +105,7 @@ export default function RegisteredGrievance() {
 
   const getStatusText = (statusId) => Status[statusId] || "Unknown Status";
 
+
   const getWardAndZoneName = (plotId) => {
     const ward = WARDS[plotId] || "Unknown Ward";
     const zone = ZONES.find((z) => z.id === Number(plotId));
@@ -165,7 +166,7 @@ export default function RegisteredGrievance() {
                 </tr>
               ) : (
                 paginatedComplaints.map((row, index) => (
-             
+
 
                   <tr key={index}>
                     <td>{(currentPage - 1) * recordsPerPage + index + 1}</td>
@@ -227,7 +228,7 @@ export default function RegisteredGrievance() {
                               openModal(row);
                             }}
                           >
-                            Read more
+                            Read more ↓
                           </a>
                         </>
                       ) : (
@@ -238,7 +239,15 @@ export default function RegisteredGrievance() {
                     <td>{row.resolution}</td> */}
                     <td><div className="rg-cat">{getWardAndZoneName(row.selPlots)}</div></td>
                     <td>
-                      <span className="rg-status pending">{getStatusText(row.appStatus) || "--"}</span>
+                      <span
+                        className="rg-status"
+                        style={{
+                          backgroundColor: STATUS_COLORS[row.appStatus]?.bg || "#6b7280",
+                          color: STATUS_COLORS[row.appStatus]?.text || "#ffffff",
+                        }}
+                      >
+                        {getStatusText(row.appStatus) || "--"}
+                      </span>
                     </td>
                     <td>
                       <button
